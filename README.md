@@ -1,45 +1,45 @@
-# QualityScaler MOD (Ada Fork)
+# QualityScaler MOD
 
-> **High-performance fork of [Djdefrag/QualityScaler](https://github.com/Djdefrag/QualityScaler) engineered for NVIDIA Ada Lovelace GPUs (RTX 40-series) and modern CUDA/TensorRT pipelines.**
+**Local AI upscaling for images and video on Windows, with CUDA and optional TensorRT acceleration.**
 
-This fork keeps the single-file portability and existing model compatibility of the original project while reworking the inference, memory-transfer, tiling, and preview pipelines for maximum GPU throughput and stability.
+QualityScaler MOD builds on [Djdefrag’s QualityScaler](https://github.com/Djdefrag/QualityScaler). It adds an NVIDIA inference pipeline, an interactive model preview, and per-file batch settings. Media processing runs locally.
 
----
+[![Support QualityScaler MOD on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20QualityScaler%20MOD-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/adafork)
 
-## Key Improvements Over Upstream
+## Screenshots
 
-### TensorRT & CUDA Graphs
-* **Expanded TensorRT Coverage:** Uniform reflect-padding and exact post-crop allow odd input resolutions with tiling to run on cached TensorRT engines instead of falling back to dynamic CUDA.
-* **A/B-Verified CUDA Graphs:** Static input/output buffers with automatic warm-up benchmarking enable TensorRT CUDA Graphs only when they measurably beat normal TensorRT execution.
-* **Shared Timing Cache & 2 GiB Workspace:** Cross-resolution TensorRT timing cache with file locking speeds up cold engine builds, paired with VRAM- and Windows-commit-guarded 2 GiB workspace allocation.
+Captured from the running MOD using a locally generated demo clip. Benchmark figures are measurements from that run.
 
-### GPU Memory & Tiling Pipeline
-* **Single-Upload GPU Tiling:** Padded images are uploaded once to VRAM and sliced directly on the GPU, avoiding redundant host-to-device transfers across overlapping tiles.
-* **FP16 Blending with 16-Bit Protection:** 8-bit inputs blend in FP16 to halve memory bandwidth, while 16-bit images stay in FP32 with proper rounding and clamping (0-65535) to prevent overflow.
-* **2-Slot Pinned-Memory Pipelining & Adaptive OOM Recovery:** Event-synchronized pinned host buffers overlap transfers on large images, and VRAM limits automatically step down tile sizes without aborting the job.
+**Video rendering** — live progress, ETA, FPS, and hardware telemetry.
 
-### GPU Post-Processing & Color Integrity
-* **VRAM Resize & Unsharp Mask:** Output scaling and separable Gaussian sharpening run directly on the GPU before readback, with a zero-copy no-op fast path when scaling is 100% and sharpening is off.
-* **Alpha Channel Protection:** Transparent PNG/RGBA alpha channels are scaled cleanly without sharpening artifacts on both GPU and CPU paths.
+![QualityScaler MOD rendering a demo video](screenshots/video-render.png)
 
-### Interactive Model Preview & Batch Efficiency
-* **Frame & 3-Second Loop Preview:** Inspect any video timestamp or image before rendering with a synchronized split-screen slider, zoom/pan, and live render-time (ETA) estimation.
-* **Async GUI Image Batches & Resume-Safe Duplicate Skip:** Identically configured GUI image queues automatically bundle into asynchronous TensorRT batches, while identical consecutive video frames are skipped safely across chunk boundaries and resumes.
+**Model Preview** — inspect an upscaled frame with a draggable before/after divider, or compare a synchronized three-second video loop.
 
----
+![Model Preview showing the original and the upscaled frame](screenshots/model-preview.png)
 
-## System Requirements & Tested Environment
-* **OS:** Windows 10 / 11 (64-bit)
-* **GPU:** NVIDIA GPU with CUDA & TensorRT support (tested on **RTX 4070 Laptop GPU / AD106**, 8 GB VRAM)
-* **Runtime:** Python environment with [PyTorch](https://github.com/pytorch/pytorch) (CUDA), [ONNX Runtime GPU](https://github.com/microsoft/onnxruntime) (`1.21+` with TensorRT `10.5+`), [OpenCV](https://github.com/opencv/opencv), and [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter)
+**Model benchmark** — measure and compare models within a 1×, 2×, or 4× scale group using a fixed test profile.
 
----
+![Model benchmark results measured in QualityScaler MOD](screenshots/model-benchmark.png)
 
-## Setup & Usage
-1. Download the base project folders (`commonCore`, `commonUI`, `AI-onnx`, `Assets`) from [Djdefrag/QualityScaler](https://github.com/Djdefrag/QualityScaler).
-2. Place the [AI models](https://gofile.io/d/2JtkMMNk) into `/AI-onnx` and [FFmpeg](https://www.gyan.dev/ffmpeg/builds/) (`ffmpeg.exe`) into `/Assets/ffmpeg.exe`.
-3. Replace `QualityScaler.py` with the modified version from this repository.
-4. Run `python QualityScaler.py`.
+## What the MOD adds
 
-## Credits
-* Upstream application and UI design by [Djdefrag](https://github.com/Djdefrag/QualityScaler).
+- **CUDA and TensorRT:** Cached FP16 TensorRT engines for compatible fixed shapes, with CUDA for other shapes. An automatic warm-up comparison keeps CUDA Graphs only when they’re faster.
+- **GPU tiling and post-processing:** Padded inputs can be uploaded once and tiled in GPU memory. Tile sizes can step down under memory pressure. Output resizing and sharpening can run on the GPU; 16-bit blending retains FP32 precision and sharpening leaves alpha untouched.
+- **Batch processing:** Compatible image jobs can run in asynchronous batches. Both video pipelines skip identical consecutive frames; use the on-disk pipeline if you need to resume a stopped job.
+- **Preview and per-file settings:** Compare models before committing to a render. Each queued file can have its own model, scaling and output settings.
+- **Model management:** Verify and import custom ONNX models, filter by scale, and sort by name or measured performance. Benchmark results are saved per GPU.
+
+## Requirements and usage
+
+- Windows (64-bit) and a compatible NVIDIA GPU for hardware acceleration. Tested on an RTX 4070 Laptop GPU; other compatible NVIDIA architectures can also use CUDA or TensorRT.
+- For a source run: Python, CUDA-enabled PyTorch, ONNX Runtime GPU, models in `AI-onnx/`, and FFmpeg for video. TensorRT is optional and its version must match the installed ONNX Runtime GPU build. This MOD uses CUDA rather than the upstream DirectML backend; CPU inference is also available.
+- The screenshots show the current local build. Features shown here may not yet be present in the files on GitHub.
+
+With the required files and runtime in place, run `python QualityScaler.py` from the project folder. Add media, choose a model and output settings, optionally compare the result in **Model Preview**, then start upscaling.
+
+## Credits and licenses
+
+- Original application: [Djdefrag / QualityScaler](https://github.com/Djdefrag/QualityScaler). See [LICENSE](LICENSE) and [LICENSE.txt](LICENSE.txt) for the application’s MIT notices.
+- **NomosUni Compact Medium ×2** by Philip Hofmann (Phhofm): [original model](https://github.com/Phhofm/models/releases/tag/2xNomosUni_compact_otf_medium), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The MOD converts the FP32 ONNX export to FP16, corrects the output dimension names, and renames the file.
+- Other components and models retain their own licenses; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
