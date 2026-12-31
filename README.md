@@ -30,6 +30,10 @@ Captured from the running MOD using a locally generated demo clip. Benchmark fig
 - **Preview and per-file settings:** Compare models before committing to a render. Each queued file can have its own model, scaling and output settings.
 - **Model management:** Verify and import custom ONNX models, filter by scale, and sort by name or measured performance. Benchmark results are saved per GPU.
 
+## Release status
+
+The latest MOD source package is undergoing clean-environment installation and runtime validation. Screenshots show that local build; the repository's existing application files have not yet been replaced by the finalized MOD package. No standalone executable release is advertised here.
+
 ## Requirements and usage
 
 - Windows (64-bit) and a compatible NVIDIA GPU for hardware acceleration. Tested on an RTX 4070 Laptop GPU; other compatible NVIDIA architectures can also use CUDA or TensorRT.
@@ -40,6 +44,7 @@ With the required files and runtime in place, run `python QualityScaler.py` from
 
 ## Credits and licenses
 
-- Original application: [Djdefrag / QualityScaler](https://github.com/Djdefrag/QualityScaler). See [LICENSE](LICENSE) and [LICENSE.txt](LICENSE.txt) for the application’s MIT notices.
-- **NomosUni Compact Medium ×2** by Philip Hofmann (Phhofm): [original model](https://github.com/Phhofm/models/releases/tag/2xNomosUni_compact_otf_medium), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The MOD converts the FP32 ONNX export to FP16, corrects the output dimension names, and renames the file.
+- **QualityScaler MOD:** modifications by **(Ada)Fork (snojzpmkpj)**.
+- **Original application:** [Djdefrag / QualityScaler](https://github.com/Djdefrag/QualityScaler). The original Annunziata Gianluca and Djdefrag copyright notices are preserved in [LICENSE](LICENSE) and [LICENSE.txt](LICENSE.txt).
+- **NomosUni Compact Medium ×2** by Philip Hofmann (Phhofm): [original model](https://github.com/Phhofm/models/releases/tag/2xNomosUni_compact_otf_medium), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The MOD converts the FP32 ONNX export to FP16, corrects the output dimension names, and renames the file. See the [model attribution](licenses/NomosUni-CC-BY-4.0.txt) and [full license terms](licenses/CC-BY-4.0-legalcode.txt).
 - Other components and models retain their own licenses; see [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).

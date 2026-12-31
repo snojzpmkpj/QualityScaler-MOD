@@ -1395,3 +1395,16 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 * QualityScaler uses an experimental ONNX adaptation of this real-world super-resolution model. The full Apache License 2.0 text is included above in the ONNX section.
 --------------------------------------------------------------------------------------------
 
+
+
+## QualityScaler MOD additions
+
+MOD changes are credited to (Ada)Fork (snojzpmkpj); the original application copyright and license notices remain in LICENSE and LICENSE.txt.
+
+NomosUni Compact Medium x2 by Philip Hofmann (Phhofm): CC BY 4.0.
+Source: https://github.com/Phhofm/models/releases/tag/2xNomosUni_compact_otf_medium
+Changes: FP32 ONNX Opset 17 converted to FP16, distinct output dimension names, and renamed NomosUni_compact_otf_mediumx2_fp16.onnx.
+Attribution: licenses/NomosUni-CC-BY-4.0.txt
+License text: licenses/CC-BY-4.0-legalcode.txt
+
+The local MOD uses ONNX Runtime GPU with CUDA and optional NVIDIA TensorRT. PyTorch, NVIDIA runtimes, FFmpeg and other components retain their own licenses. The application MIT license does not relicense model weights or third-party binaries. Inherited notices above are retained as upstream records; optional build tools are not necessarily runtime dependencies.

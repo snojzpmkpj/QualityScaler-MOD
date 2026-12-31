@@ -1,0 +1,24 @@
+NomosUni Compact OTF Medium x2
+
+Author: Philip Hofmann (Phhofm)
+Original title: 2xNomosUni_compact_otf_medium
+Source: https://github.com/Phhofm/models/releases/tag/2xNomosUni_compact_otf_medium
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+Legal terms: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The author identifies the model release as CC BY 4.0. This permits copying,
+redistribution and adaptation, including commercial use, subject to the license
+conditions. Give appropriate credit, link the license, and indicate modifications.
+No endorsement by the original author is implied.
+
+QualityScaler MOD modifications:
+- Converted 2xNomosUni_compact_otf_medium_fp32_opset17.onnx to FP16 using
+  onnxconverter-common 1.16.0.
+- Assigned distinct output_height/output_width symbols to output dimensions.
+- Renamed the result NomosUni_compact_otf_mediumx2_fp16.onnx.
+
+Original FP32 SHA-256:
+69c5d780acf2fa5814ef6eaa76822ab8c5439641d21f2c80be16c0ff5e9c1992
+
+The MOD application MIT license does not replace this model's CC BY 4.0 license.
+The model is supplied as-is without warranties; see the linked license terms.
