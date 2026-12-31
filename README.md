@@ -32,7 +32,9 @@ Captured from the running MOD using a locally generated demo clip. Benchmark fig
 
 ## Release status
 
-The latest MOD source package is undergoing clean-environment installation and runtime validation. Screenshots show that local build; the repository's existing application files have not yet been replaced by the finalized MOD package. No standalone executable release is advertised here.
+The latest local MOD package passed a fresh Python 3.11 environment installation on the reference RTX 4070 Laptop GPU system: all eleven built-in models with CUDA, GUI and real image/video preview tests passed. Optional TensorRT installation, NomosUni TensorRT inference and preview integration also passed. This does not certify other PCs, Windows installations, GPU models or drivers.
+
+Screenshots show that local build; the repository's existing application files have not yet been replaced by the finalized MOD package. No standalone executable release is advertised here.
 
 ## Requirements and usage
 
