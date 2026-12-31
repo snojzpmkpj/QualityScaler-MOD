@@ -4,7 +4,9 @@
 
 QualityScaler MOD builds on [Djdefrag’s QualityScaler](https://github.com/Djdefrag/QualityScaler). It adds an NVIDIA inference pipeline, an interactive model preview, and per-file batch settings. Media processing runs locally.
 
+<!--
 [![Support QualityScaler MOD on Coinos](https://img.shields.io/badge/Coinos-Support%20QualityScaler%20MOD-F7931A?logo=bitcoin&logoColor=white)](https://v3.coinos.io/snojzpmkpj/receive)
+-->
 
 ## Screenshots
 
