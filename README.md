@@ -32,17 +32,109 @@ Captured from the running MOD using a locally generated demo clip. Benchmark fig
 
 ## Release status
 
-The latest local MOD package passed a fresh Python 3.11 environment installation on the reference RTX 4070 Laptop GPU system: all eleven built-in models with CUDA, GUI and real image/video preview tests passed. Optional TensorRT installation, NomosUni TensorRT inference and preview integration also passed. This does not certify other PCs, Windows installations, GPU models or drivers.
+The latest local MOD package passed a fresh Python 3.11 environment installation
+on the reference RTX 4070 Laptop GPU system: all eleven built-in models with CUDA,
+GUI and real image/video preview tests passed. Optional TensorRT installation,
+NomosUni TensorRT inference and preview integration also passed. This does not
+certify other PCs, Windows installations, GPU models or drivers.
 
-Screenshots show that local build; the repository's existing application files have not yet been replaced by the finalized MOD package. No standalone executable release is advertised here.
+Screenshots show that local build; the repository's existing application files
+have not yet been replaced by the finalized MOD package. **This is a source
+distribution, not a standalone executable or installer.**
 
-## Requirements and usage
+## Download
 
-- Windows (64-bit) and a compatible NVIDIA GPU for hardware acceleration. Tested on an RTX 4070 Laptop GPU; other compatible NVIDIA architectures can also use CUDA or TensorRT.
-- For a source run: Python, CUDA-enabled PyTorch, ONNX Runtime GPU, models in `AI-onnx/`, and FFmpeg for video. TensorRT is optional and its version must match the installed ONNX Runtime GPU build. This MOD uses CUDA rather than the upstream DirectML backend; CPU inference is also available.
-- The screenshots show the current local build. Features shown here may not yet be present in the files on GitHub.
+From the [Releases page](https://github.com/snojzpmkpj/QualityScaler-MOD/releases)
+download (once the first beta is published):
 
-With the required files and runtime in place, run `python QualityScaler.py` from the project folder. Add media, choose a model and output settings, optionally compare the result in **Model Preview**, then start upscaling.
+| File | Purpose |
+|---|---|
+| `QualityScaler-MOD-2026.5-source.zip` | Application source and start/setup scripts |
+| `QualityScaler-MOD-Builtin-Models.zip` | The eleven built-in models (13 ONNX files) |
+| `SHA256SUMS.txt` | SHA-256 checksums for both ZIP files |
+
+Verify a download in PowerShell and compare it with `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash .\QualityScaler-MOD-2026.5-source.zip -Algorithm SHA256
+Get-FileHash .\QualityScaler-MOD-Builtin-Models.zip -Algorithm SHA256
+```
+
+Use these Release assets — not GitHub's automatically generated source archive,
+which contains neither the model weights nor FFmpeg.
+
+## Installation
+
+Requirements: Windows 64-bit, Python **3.11 x64** (with the Windows Python
+launcher), a current NVIDIA driver/GPU for acceleration, and several GB of
+download and free disk space. CPU inference is also available. TensorRT is
+optional. This MOD uses CUDA, not the upstream DirectML backend.
+
+1. Extract `QualityScaler-MOD-2026.5-source.zip` into a writable folder.
+2. Run **`Setup-QualityScaler.bat`** in that folder and confirm the download
+   prompt. It creates a local `venv\` with CUDA-enabled PyTorch and all
+   requirements. No administrator rights or system changes are needed.
+3. Extract `QualityScaler-MOD-Builtin-Models.zip` into the **same** application
+   folder, so the models land in `AI-onnx\`. Each model retains its own license.
+4. For video, obtain a Windows FFmpeg build from
+   [gyan.dev](https://www.gyan.dev/ffmpeg/builds/) and place the executable at
+   `bin\ffmpeg.exe`. FFmpeg is not included in the ZIP files. Check it with:
+
+   ```powershell
+   .\bin\ffmpeg.exe -version
+   ```
+
+5. Run **`Start-QualityScaler.bat`**. Add media, choose a model and output
+   settings, optionally compare the result in **Model Preview**, then start.
+
+Equivalent manual installation in PowerShell:
+
+```powershell
+py -3.11 -m venv venv
+.\venv\Scripts\python.exe -m pip install --upgrade pip
+.\venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m pip check
+.\venv\Scripts\python.exe -B QualityScaler.py
+```
+
+Optional TensorRT (close the app first, then restart it):
+
+```powershell
+.\venv\Scripts\python.exe -m pip install -r requirements-tensorrt.txt
+```
+
+Reference versions tested together: PyTorch 2.11.0+cu128, ONNX Runtime GPU
+1.21.0, TensorRT CUDA 12 10.5.0. The first TensorRT engine build may take
+several minutes. Do not mix `onnxruntime`, `onnxruntime-directml` and
+`onnxruntime-gpu` in the same environment, and do not copy another PC's
+`venv\` or TensorRT engine cache.
+
+## Troubleshooting
+
+Check the installed runtime with:
+
+```powershell
+.\venv\Scripts\python.exe -c "import torch, onnxruntime as ort; print(torch.__version__, torch.cuda.is_available()); print(ort.__version__, ort.get_available_providers())"
+```
+
+- **"Python environment is missing"** — run `Setup-QualityScaler.bat` first.
+- **CUDA not available** — update the NVIDIA driver and confirm
+  `torch.cuda.is_available()` prints `True`; check driver/CUDA/cuDNN versions
+  before reinstalling packages.
+- **TensorRT errors** — the TensorRT version must match the ONNX Runtime GPU
+  build; remove the local engine cache under `benchmarks\_trt_cache\` and let
+  it rebuild.
+- **Video processing fails to start** — `bin\ffmpeg.exe` is missing or not a
+  working Windows build (see step 4 above).
+- **A model shows as missing** — extract the model ZIP into the application
+  folder so the files are in `AI-onnx\`; missing built-in models stay visible
+  in the list by design.
+- **On-disk vs. in-memory video** — on-disk processing can resume a stopped
+  job; in-memory jobs restart from the beginning.
+
+For a failed start, run `Start-QualityScaler.bat` from a terminal and read the
+error output (details may also be in `crash.log`).
 
 ## Credits and licenses
 
