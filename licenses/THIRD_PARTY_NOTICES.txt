@@ -1395,3 +1395,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 * QualityScaler uses an experimental ONNX adaptation of this real-world super-resolution model. The full Apache License 2.0 text is included above in the ONNX section.
 --------------------------------------------------------------------------------------------
 
+MOD-added header graphics
+The GitHub header banner (Assets/github.jpeg) and the animated Bitcoin button
+(Assets/bt.gif) were created with Image Banana 3 and are released into the
+public domain by the maintainer.

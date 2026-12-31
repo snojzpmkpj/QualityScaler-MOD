@@ -2,7 +2,6 @@
 
 ```text
 QualityScaler-MOD/
-  .github/FUNDING.yml           Coinos support link
   Assets/                      Icons, logos, github.jpeg and animated bt.gif
   AI-onnx/                     Built-in/custom model weights and model instructions
   bin/ffmpeg.exe               Separately obtained Windows FFmpeg executable

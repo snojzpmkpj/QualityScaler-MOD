@@ -4,10 +4,6 @@
 
 QualityScaler MOD builds on [Djdefrag’s QualityScaler](https://github.com/Djdefrag/QualityScaler). It adds an NVIDIA inference pipeline, an interactive model preview, and per-file batch settings. Media processing runs locally.
 
-<!--
-[![Support QualityScaler MOD on Coinos](https://img.shields.io/badge/Coinos-Support%20QualityScaler%20MOD-F7931A?logo=bitcoin&logoColor=white)](https://v3.coinos.io/snojzpmkpj/receive)
--->
-
 ## Screenshots
 
 Captured from the running MOD using a locally generated demo clip. Benchmark figures are measurements from that run.
@@ -118,4 +114,5 @@ Graphics belong in `Assets/`, external executables in `bin/`, documentation in
 - **QualityScaler MOD:** modifications by **(Ada)Fork (snojzpmkpj)**.
 - **Original application:** [Djdefrag / QualityScaler](https://github.com/Djdefrag/QualityScaler), with the original Annunziata Gianluca and Djdefrag copyright notices preserved. See [LICENSE](LICENSE) and [upstream MIT notice](licenses/QualityScaler-upstream-MIT.txt).
 - **NomosUni Compact Medium ×2** by Philip Hofmann (Phhofm): [original model](https://github.com/Phhofm/models/releases/tag/2xNomosUni_compact_otf_medium), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The MOD converts the FP32 ONNX export to FP16, corrects the output dimension names, and renames the file.
+- **Header graphics:** The GitHub header banner (`Assets/github.jpeg`) and the animated Bitcoin button (`Assets/bt.gif`) were created with Image Banana 3 and are released into the public domain by the maintainer.
 - Other components and models retain their own licenses; see [Third-party notices](licenses/THIRD_PARTY_NOTICES.txt), [Runtime notices](licenses/RUNTIME-NOTICES.md), and [Model inventory](licenses/MODEL-INVENTORY.md).

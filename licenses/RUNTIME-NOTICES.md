@@ -24,9 +24,11 @@ bundle installed PyTorch, ONNX Runtime, CUDA, cuDNN or TensorRT binaries.
 - FFmpeg: see `docs/FFMPEG.md` at the project root; the GPL-enabled local executable
   belongs in `bin/` and is not included in public ZIPs.
 
-The custom `Assets/github.jpeg` and `Assets/bt.gif` graphics were provided for
-this project by the maintainer. Third-party names and logos retain their
-applicable rights; GitHub and Bitcoin names/logos do not imply endorsement.
+The custom `Assets/github.jpeg` (GitHub header banner) and `Assets/bt.gif`
+(animated Bitcoin button) graphics were created with Image Banana 3 and are
+released into the public domain by the maintainer. Third-party names and logos
+retain their applicable rights; GitHub and Bitcoin names/logos do not imply
+endorsement.
 
 The inherited notice compendium also covers optional upstream build tooling,
 including PyInstaller. Such tools are not required by this source distribution
